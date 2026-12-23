@@ -14,8 +14,9 @@ export default function HomePage() {
   return <>
     <section className="hero-section"><div className="hero-inner">
       <div className="hero-copy"><span className="eyebrow"><span className="eyebrow-dot" /> A cleaner neighborhood starts here</span>
-        <h1>Report uncollected waste.<br /><span>Track the cleanup.</span></h1>
-        <p className="hero-description">Add a photo and pin the location. Your report gets a tracking number, appears on the community map, and can be updated by the municipal team.</p>
+        <h1>Cleaner Streets<br /><span>Start With You.</span></h1>
+        <p className="hero-tagline">Report. Track. Resolve.</p>
+        <p className="hero-description">Report uncollected garbage in your neighbourhood, track complaint progress and help build a cleaner, healthier community.</p>
         <div className="hero-actions"><Link className="button button-primary button-large" to={reportLink}>Report uncollected waste <span>↗</span></Link><Link className="button button-soft button-large" to={trackLink}>Track a report <span>→</span></Link></div>
         <div className="hero-note"><span className="avatar-stack"><i>R</i><i>M</i><i>A</i></span><span>One clear report helps your local team respond.</span></div>
       </div>

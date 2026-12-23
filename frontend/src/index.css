@@ -175,3 +175,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--teal) !important
 .voice-assistant-help, .voice-status { color: var(--muted); font-size: 10px; line-height: 1.5; }
 .voice-status { flex-basis: 100%; }
 .voice-status.is-listening { color: var(--green); font-weight: 700; }
+
+.hero-copy h1 span { color: var(--teal); }
+.hero-tagline { margin: -5px 0 12px; color: var(--green); font-size: 18px; font-weight: 800; letter-spacing: .02em; line-height: 1.35; }
+@media (max-width: 760px) {
+  .hero-copy h1 { font-size: clamp(40px, 11vw, 56px); line-height: 1.08; letter-spacing: -2.4px; }
+}
