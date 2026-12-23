@@ -116,7 +116,7 @@ npm.cmd run smoke:test
 To test a backend running on a different port:
 
 ```powershell
-npm.cmd run smoke:test -- http://localhost:5055/api
+npm.cmd run smoke:test -- http://127.0.0.1:5055/api
 ```
 
 The smoke check creates temporary users and a report/photo, checks the citizen and admin flows, and deletes its temporary data afterward.

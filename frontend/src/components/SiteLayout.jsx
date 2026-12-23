@@ -14,9 +14,11 @@ export default function SiteLayout() {
         <Link to="/" className="brand"><span className="brand-mark">✳</span><span>Clean<span className="brand-light">Street</span><small>COMMUNITY CLEAN, TOGETHER</small></span></Link>
         <nav className="main-nav" aria-label="Main navigation">
           <NavLink to="/" end>Home</NavLink>
+          {(!user || user.role === 'citizen') && <NavLink to={user ? '/report' : '/login'}>Report waste</NavLink>}
           <NavLink to="/map">Community map</NavLink>
           {user && <NavLink to={user.role === 'admin' ? '/admin' : '/dashboard'}>{user.role === 'admin' ? 'Admin desk' : 'Dashboard'}</NavLink>}
           {user && user.role === 'citizen' && <NavLink to="/track">My reports</NavLink>}
+          {!user && <NavLink to="/login">Track report</NavLink>}
         </nav>
         <div className="nav-actions">
           <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}>{theme === 'light' ? '☾' : '☀'} <span>{theme === 'light' ? 'Dark' : 'Light'}</span></button>

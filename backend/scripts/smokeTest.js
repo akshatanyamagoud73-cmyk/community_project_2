@@ -4,7 +4,7 @@ const bcrypt = require('bcrypt');
 const db = require('../config/database');
 const { removeUploadedFile } = require('../middleware/upload');
 
-const apiBase = (process.argv[2] || 'http://localhost:5000/api').replace(/\/$/, '');
+const apiBase = (process.argv[2] || 'http://127.0.0.1:5000/api').replace(/\/$/, '');
 const stamp = `${Date.now()}${Math.floor(Math.random() * 1000)}`;
 const citizenEmail = `smoke-citizen-${stamp}@example.test`;
 const otherEmail = `smoke-other-${stamp}@example.test`;
