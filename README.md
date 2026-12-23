@@ -53,6 +53,8 @@ public-waste-monitor/
 
 Install Node.js 22 LTS or newer. Open the project folder in VS Code, then open two integrated terminals. In PowerShell, use `npm.cmd` if the `npm` command is blocked by the local script execution policy.
 
+For one-click startup on Windows, double-click `Run CleanTrack.bat` in the project folder. It installs packages when needed, creates a local backend secret if `backend/.env` is missing, starts the API and website, and opens the browser. Keep the two CleanTrack console windows open while using the app.
+
 ### Terminal 1: backend
 
 ```powershell
