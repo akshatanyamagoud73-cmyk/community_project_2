@@ -1,6 +1,6 @@
 # Public Waste Collection Monitoring System
 
-CleanStreet is a local full-stack application for reporting uncollected public waste and following the municipal response. Citizens can submit a photo and map location, track report progress, and browse community reports. Administrators can review reports, respond, update statuses, and remove duplicate or inappropriate entries.
+CleanTrack is a local full-stack application for reporting uncollected public waste and following the municipal response. Citizens can submit a photo and map location, track report progress, and browse community reports. Administrators can review reports, respond, update statuses, and remove duplicate or inappropriate entries.
 
 The app uses React, Vite, Express, and a local SQLite database. It does not need Firebase, a paid service, or a hosted database.
 
@@ -9,6 +9,7 @@ The app uses React, Vite, Express, and a local SQLite database. It does not need
 - Citizen registration and sign-in with bcrypt password hashing and JWT sessions.
 - Separate administrator role; public registration can create citizen accounts only.
 - Complaint form with title, description, category, photo, address, and coordinates.
+- Optional browser voice dictation for the report description; users can review and edit the recognized text before submitting.
 - Browser GPS capture with a clickable map as a manual location option.
 - Private citizen report lists and detail views, with a progress timeline.
 - Public community map with report markers, photos, descriptions, addresses, and current statuses. Reporter names and contact details are not exposed on the public map.

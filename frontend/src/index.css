@@ -170,3 +170,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--teal) !important
   .faq-section { grid-template-columns: 1fr; gap: 12px; }
   .faq-heading h2 { font-size: 26px; }
 }
+
+.voice-assistant { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 12px; margin-top: -7px; }
+.voice-assistant-help, .voice-status { color: var(--muted); font-size: 10px; line-height: 1.5; }
+.voice-status { flex-basis: 100%; }
+.voice-status.is-listening { color: var(--green); font-weight: 700; }

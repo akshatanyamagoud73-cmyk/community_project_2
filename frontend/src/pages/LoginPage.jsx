@@ -21,6 +21,6 @@ export default function LoginPage() {
     <div className="auth-card"><span className="form-kicker">YOUR COMMUNITY ACCOUNT</span><h2>Sign in</h2><p className="form-subtitle">Good to have you back.</p>
       {error && <div className="alert alert-error" role="alert">{error}</div>}
       <form onSubmit={submit} className="form-stack"><label>Email address<input type="email" name="email" autoComplete="email" value={form.email} onChange={update} required /></label><label>Password<input type="password" name="password" autoComplete="current-password" value={form.password} onChange={update} required /></label><button className="button button-primary button-full" disabled={busy}>{busy ? <><span className="spinner spinner-light" /> Signing in…</> : <>Sign in <span>↗</span></>}</button></form>
-      <p className="auth-switch">New to CleanStreet? <Link to="/register">Create an account</Link></p>
+      <p className="auth-switch">New to CleanTrack? <Link to="/register">Create an account</Link></p>
     </div></section>;
 }
