@@ -1,0 +1,8 @@
+node_modules/
+frontend/dist/
+backend/.env
+backend/database/*.db
+backend/database/*.db-shm
+backend/database/*.db-wal
+backend/uploads/*
+!backend/uploads/.gitkeep

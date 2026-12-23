@@ -1,0 +1,26 @@
+{
+  "name": "public-waste-monitor-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express and SQLite API for Public Waste Collection Monitoring System",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "smoke:test": "node scripts/smokeTest.js",
+    "admin:create": "node scripts/createAdmin.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@11.10.0": true,
+    "bcrypt@6.0.0": true
+  }
+}
