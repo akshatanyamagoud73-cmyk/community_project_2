@@ -17,6 +17,7 @@ export default function TrackPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   const initial = searchParams.get('search') || '';
+  const submittedReportId = Number(location.state?.reportId || initial);
   const [query, setQuery] = useState(initial);
   const [status, setStatus] = useState('');
   const [complaints, setComplaints] = useState([]);
@@ -33,9 +34,9 @@ export default function TrackPage() {
     api.get(`/complaints?${params.toString()}`).then(({ data }) => setComplaints(data.complaints))
       .catch((e) => setError(getErrorMessage(e))).finally(() => setLoading(false));
   }, [initial, status]);
-  function search(event) { event.preventDefault(); setSearchParams(query.trim() ? { search: query.trim() } : {}); setExpanded(Number(query) || null); }
+  function search(event) { event.preventDefault(); const searchValue = query.trim().replace(/^#/, ''); setSearchParams(searchValue ? { search: searchValue } : {}); setExpanded(Number(searchValue) || null); }
   return <section className="page-shell"><div className="page-intro"><span className="eyebrow">YOUR REPORTS, ALL IN ONE PLACE</span><h1>Track a report.</h1><p>See the latest status, check the photo and location, and read any update from the municipal team.</p></div>
-    {success && <div className="alert alert-success">Your report was submitted. You can follow its progress here.</div>}
+    {success && <div className="alert alert-success">Your report was submitted. Your report ID is <strong>#{String(submittedReportId).padStart(4, '0')}</strong>. Use this ID in the search box to check whether the report is resolved.</div>}
     <div className="content-panel"><div className="track-tools"><form className="search-form" onSubmit={search}><label className="sr-only" htmlFor="complaint-search">Search by complaint ID, title or area</label><span>⌕</span><input id="complaint-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by report ID, title, or area" /><button className="button button-primary button-small">Search</button></form><label className="filter-control"><span className="sr-only">Filter by status</span><select value={status} onChange={(event) => setStatus(event.target.value)}><option value="">Every status</option>{['Submitted', 'Pending', 'In Progress', 'Resolved', 'Rejected'].map((item) => <option key={item}>{item}</option>)}</select></label></div>
       {error && <div className="alert alert-error">{error}</div>}
       {loading ? <div className="loading-block"><span className="spinner" /> Loading your reports…</div> : complaints.length === 0 ? <div className="empty-state"><span>⌕</span><h3>No reports found.</h3><p>Try another report ID or clear the status filter.</p><Link className="button button-outline" to="/report">Submit a report</Link></div> : <div className="track-list">{complaints.map((item) => <article className={`track-card ${expanded === item.id ? 'is-expanded' : ''}`} key={item.id}><button className="track-card-head" onClick={() => setExpanded(expanded === item.id ? null : item.id)} aria-expanded={expanded === item.id}><span className="complaint-id">#{String(item.id).padStart(4, '0')}</span><span className="complaint-main"><strong>{item.title}</strong><small>{item.address} · Updated {dateLabel(item.updated_at)}</small></span><StatusBadge status={item.status} /><span className="row-arrow">{expanded === item.id ? '⌃' : '⌄'}</span></button>{expanded === item.id && <ComplaintDetail complaint={item} />}</article>)}</div>}

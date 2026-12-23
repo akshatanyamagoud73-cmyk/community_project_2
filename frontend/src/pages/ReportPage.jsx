@@ -123,7 +123,7 @@ export default function ReportPage() {
       Object.entries(form).forEach(([key, value]) => payload.append(key, value));
       payload.append('image', file);
       const { data } = await api.post('/complaints', payload);
-      navigate(`/track?search=${data.complaint.id}`, { state: { submitted: true } });
+      navigate(`/track?search=${data.complaint.id}`, { state: { submitted: true, reportId: data.complaint.id } });
     } catch (requestError) { setError(getErrorMessage(requestError)); }
     finally { setBusy(false); }
   }
